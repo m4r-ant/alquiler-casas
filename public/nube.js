@@ -1,14 +1,6 @@
 // Conecta la app con Firebase: ingreso con Google, base de datos Firestore, descargas y copias de seguridad.
-// firebaseConfig identifica al proyecto, no es una contraseña. Los permisos están en firestore.rules.
+// La configuración pública se obtiene de Firebase Hosting; no se guarda la clave en el repositorio.
 {
-const firebaseConfig = {
-  apiKey: 'AIzaSyB6wvMXMrrJ6lEX2JGhSXNz9-j3mPlgZzA',
-  authDomain: 'alquiler-casas-4287f.firebaseapp.com',
-  projectId: 'alquiler-casas-4287f',
-  storageBucket: 'alquiler-casas-4287f.firebasestorage.app',
-  messagingSenderId: '335505112167',
-  appId: '1:335505112167:web:3513d2f2b48d9e2ef568c2'
-};
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.0/';
 
 const crea = (tag, props, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; };
@@ -63,6 +55,12 @@ window.claude = {
 async function arranca() {
   puerta.querySelector('.arte').innerHTML = APP.casitas; // index.html ya cargó: esta función espera al documento
   const [{ initializeApp }, A, F] = await Promise.all(['app', 'auth', 'firestore'].map(x => import(`${SDK}firebase-${x}.js`)));
+  const respuesta = await fetch('/__/firebase/init.json', { cache: 'no-store' });
+  if (!respuesta.ok) throw new Error('No se pudo cargar la configuración de Firebase Hosting.');
+  const firebaseConfig = await respuesta.json();
+  if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.authDomain) {
+    throw new Error('Configuración de Firebase incompleta.');
+  }
   const app = initializeApp(firebaseConfig);
   const auth = A.getAuth(app);
   auth.languageCode = 'es';

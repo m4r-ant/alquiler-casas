@@ -13,6 +13,14 @@ npx firebase-tools@latest login
 npx firebase-tools@latest deploy --only "hosting,firestore:rules"
 ```
 
+## Configuración y seguridad
+
+La app obtiene la configuración web de Firebase desde `/__/firebase/init.json`, una URL reservada de Firebase Hosting. Para probarla en local, usa `npx firebase-tools@latest serve --only hosting` en lugar de abrir el HTML directamente.
+
+La clave web de Firebase es pública por diseño. Comprueba en [Google Cloud Console](https://console.cloud.google.com/apis/credentials) que esté restringida a las APIs necesarias de Firebase y que no permita otras APIs de Google Cloud. Usa claves separadas y restringidas para otros servicios. Si la clave se utilizó fuera de Firebase o no estaba restringida, revisa su uso y rótala antes de revocar la anterior. Quitarla del código no la revoca ni la elimina del historial de Git.
+
+Los permisos de los datos se controlan mediante `firestore.rules`; verifica que las reglas estén desplegadas en el proyecto correcto.
+
 ## Grupos y permisos
 
 Cada grupo tiene sus propias casas, y todos sus miembros ven y editan lo mismo. Quien crea el grupo agrega o quita personas desde la app, con su correo de Google.
